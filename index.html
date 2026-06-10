@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ಅಭಿ - ಪೋರ್ಟ್‌ಫೋಲಿಯೋ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;600;700&family=Noto+Serif+Kannada:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0D1B2A;
+      --blue:    #1A3A5C;
+      --accent:  #C8922A;
+      --gold:    #E8B44A;
+      --light:   #F5F7FA;
+      --white:   #FFFFFF;
+      --text:    #1C2B3A;
+      --muted:   #5A6A7A;
+      --border:  #DDE3EA;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .nav-logo {
+      font-family: 'Noto Serif Kannada', serif;
+      color: var(--white);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .nav-logo span { color: var(--gold); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: #B0C4D8;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+      letter-spacing: 0.02em;
+    }
+    nav ul a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 5% 60px;
+    }
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(200,146,42,0.18);
+      border: 1px solid var(--accent);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 4px 14px;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+    .hero-name {
+      font-family: 'Noto Serif Kannada', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name span { color: var(--gold); }
+    .hero-role {
+      font-size: 1.05rem;
+      color: #8BAFC8;
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+    .hero-desc {
+      color: #A8BFCF;
+      font-size: 0.97rem;
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      padding: 12px 32px;
+      font-weight: 700;
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border-radius: 3px;
+      transition: background 0.2s;
+    }
+    .hero-cta:hover { background: var(--gold); }
+
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200,146,42,0.25);
+      border-radius: 8px;
+      padding: 36px 32px;
+    }
+    .hero-stat { margin-bottom: 1.4rem; }
+    .hero-stat:last-child { margin-bottom: 0; }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      font-family: 'Noto Serif Kannada', serif;
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.85rem; color: #8BAFC8; margin-top: 2px; }
+    .divider-h { height: 1px; background: rgba(200,146,42,0.2); margin: 1.2rem 0; }
+
+    /* ── SECTION SHELL ── */
+    section { padding: 80px 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Noto Serif Kannada', serif;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .about-photo {
+      width: 100%; aspect-ratio: 4/5;
+      background: linear-gradient(160deg, var(--navy), var(--blue));
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      border: 4px solid var(--border);
+    }
+    .about-body p { color: var(--muted); font-size: 0.97rem; margin-bottom: 1rem; }
+    .about-highlights { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .highlight-item {
+      background: var(--light);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 4px 4px 0;
+    }
+    .highlight-item strong { display: block; font-size: 0.82rem; color: var(--accent); font-weight: 700; }
+    .highlight-item span { font-size: 0.88rem; color: var(--text); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--light); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px 24px;
+      border-top: 3px solid var(--accent);
+      transition: box-shadow 0.2s;
+    }
+    .skill-card:hover { box-shadow: 0 6px 24px rgba(13,27,42,0.1); }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .skill-title { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 0.6rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      background: var(--light);
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--white); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .project-card:hover { box-shadow: 0 8px 28px rgba(13,27,42,0.12); transform: translateY(-3px); }
+    .project-thumb {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .project-thumb.t1 { background: linear-gradient(135deg, #0D1B2A, #1A3A5C); }
+    .project-thumb.t2 { background: linear-gradient(135deg, #1A3A5C, #2D5F8A); }
+    .project-thumb.t3 { background: linear-gradient(135deg, #2D1B00, #5C3A0D); }
+    .project-body { padding: 22px; }
+    .project-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+    .project-name { font-weight: 700; font-size: 1.05rem; color: var(--navy); margin-bottom: 8px; }
+    .project-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .project-link {
+      font-size: 0.82rem; font-weight: 700; color: var(--accent);
+      text-decoration: none; letter-spacing: 0.04em;
+    }
+    .project-link:hover { color: var(--navy); }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--light); }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 6px; top: 0; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .tl-item { position: relative; margin-bottom: 40px; }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot {
+      position: absolute; left: -30px; top: 4px;
+      width: 14px; height: 14px;
+      background: var(--accent); border-radius: 50%;
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .tl-period { font-size: 0.78rem; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 4px; }
+    .tl-role { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .tl-company { font-size: 0.9rem; color: var(--blue); font-weight: 600; margin-bottom: 8px; }
+    .tl-desc { font-size: 0.9rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--navy); }
+    #contact .section-title { color: var(--white); }
+    #contact .section-eyebrow { color: var(--gold); }
+    #contact .section-sub { color: #8BAFC8; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 28px; }
+    .contact-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(200,146,42,0.15);
+      border: 1px solid rgba(200,146,42,0.3);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .contact-label { font-size: 0.78rem; color: #6A8AA0; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .contact-val { color: var(--white); font-size: 0.95rem; margin-top: 2px; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .contact-form input,
+    .contact-form textarea {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--white);
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--accent); }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: #5A7080; }
+    .contact-form textarea { resize: vertical; min-height: 110px; }
+    .contact-form button {
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 13px 28px;
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s;
+      align-self: flex-start;
+    }
+    .contact-form button:hover { background: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060E18;
+      color: #4A6070;
+      text-align: center;
+      padding: 24px 5%;
+      font-size: 0.82rem;
+    }
+    footer span { color: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .about-photo { aspect-ratio: 3/2; }
+      nav ul { gap: 1rem; }
+      nav ul a { font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ಅ<span>ಭಿ</span></div>
+  <ul>
+    <li><a href="#about">ನನ್ನ ಬಗ್ಗೆ</a></li>
+    <li><a href="#skills">ಕೌಶಲ್ಯ</a></li>
+    <li><a href="#projects">ಯೋಜನೆಗಳು</a></li>
+    <li><a href="#experience">ಅನುಭವ</a></li>
+    <li><a href="#contact">ಸಂಪರ್ಕ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">ವೃತ್ತಿಪರ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ</div>
+      <h1 class="hero-name">ನಮಸ್ಕಾರ, ನಾನು<br/><span>ಅಭಿ</span></h1>
+      <p class="hero-role">ಸೀನಿಯರ್ ವೆಬ್-ಟೆಕ್ ಪ್ರೊಸೆಸ್ ಅಸೋಸಿಯೇಟ್ · Google</p>
+      <p class="hero-desc">
+        ಡಿಜಿಟಲ್ ಮಾರ್ಕೆಟಿಂಗ್, ವೆಬ್ ಅಭಿವೃದ್ಧಿ ಮತ್ತು Google Ads ತಂತ್ರಜ್ಞಾನದಲ್ಲಿ ತಜ್ಞತೆ ಹೊಂದಿದ ವ್ಯಾವಸಾಯಿಕ. ಬೆಂಗಳೂರು ಆಧಾರಿತ.
+      </p>
+      <a href="#contact" class="hero-cta">ಸಂಪರ್ಕಿಸಿ →</a>
+    </div>
+    <div class="hero-card">
+      <div class="hero-stat">
+        <div class="stat-num">೫+</div>
+        <div class="stat-label">ವರ್ಷಗಳ ಅನುಭವ</div>
+      </div>
+      <div class="divider-h"></div>
+      <div class="hero-stat">
+        <div class="stat-num">Google</div>
+        <div class="stat-label">ಪ್ರಸ್ತುತ ಸಂಸ್ಥೆ</div>
+      </div>
+      <div class="divider-h"></div>
+      <div class="hero-stat">
+        <div class="stat-num">೧೦+</div>
+        <div class="stat-label">ಪೂರ್ಣಗೊಂಡ ಯೋಜನೆಗಳು</div>
+      </div>
+      <div class="divider-h"></div>
+      <div class="hero-stat">
+        <div class="stat-num">ಬೆಂಗಳೂರು</div>
+        <div class="stat-label">ಕರ್ನಾಟಕ, ಭಾರತ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-eyebrow">ನನ್ನ ಬಗ್ಗೆ</div>
+    <h2 class="section-title">ನಾನು ಯಾರು?</h2>
+    <p class="section-sub">ತಂತ್ರಜ್ಞಾನ ಮತ್ತು ವ್ಯವಹಾರದ ಸಂಗಮದಲ್ಲಿ ಕೆಲಸ ಮಾಡುವ ವ್ಯಾವಸಾಯಿಕ.</p>
+    <div class="about-grid">
+      <div class="about-photo">👨‍💻</div>
+      <div class="about-body">
+        <p>
+          ನಾನು ಬೆಂಗಳೂರಿನಲ್ಲಿ Google Operation Center ನಲ್ಲಿ ಸೀನಿಯರ್ ವೆಬ್-ಟೆಕ್ ಪ್ರೊಸೆಸ್ ಅಸೋಸಿಯೇಟ್ ಆಗಿ ಕಾರ್ಯ ನಿರ್ವಹಿಸುತ್ತಿದ್ದೇನೆ. Google Ads ಟ್ಯಾಗ್ ಇಂಪ್ಲಿಮೆಂಟೇಶನ್ ಮತ್ತು Google Tag Manager ನಲ್ಲಿ ನನಗೆ ವಿಶೇಷ ತಜ್ಞತೆ ಇದೆ.
+        </p>
+        <p>
+          ವೆಬ್ ಅಭಿವೃದ್ಧಿಯಲ್ಲಿ PHP, MySQL, JavaScript ಬಳಸಿ ಪ್ರಾಯೋಗಿಕ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ನಿರ್ಮಿಸಿದ್ದೇನೆ. ಕರ್ನಾಟಕದ ಮೆಟಿಕೂರ್ಕೆ ಪ್ರದೇಶದಲ್ಲಿ ಉದ್ಯಮ ಆಸಕ್ತಿಯೂ ಇದೆ.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <strong>ಸ್ಥಳ</strong>
+            <span>ಬೆಂಗಳೂರು, ಕರ್ನಾಟಕ</span>
+          </div>
+          <div class="highlight-item">
+            <strong>ಪದವಿ</strong>
+            <span>ತಂತ್ರಜ್ಞಾನ ಕ್ಷೇತ್ರ</span>
+          </div>
+          <div class="highlight-item">
+            <strong>ಭಾಷೆಗಳು</strong>
+            <span>ಕನ್ನಡ, ಹಿಂದಿ, ಇಂಗ್ಲಿಷ್</span>
+          </div>
+          <div class="highlight-item">
+            <strong>ಆಸಕ್ತಿ</strong>
+            <span>ಉದ್ಯಮ, ಕೋಡಿಂಗ್</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-eyebrow">ಕೌಶಲ್ಯಗಳು</div>
+    <h2 class="section-title">ನನ್ನ ತಾಂತ್ರಿಕ ಕೌಶಲ್ಯ</h2>
+    <p class="section-sub">ವಿವಿಧ ತಂತ್ರಜ್ಞಾನ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಸಂಗ್ರಹಿಸಿದ ಪರಿಣತಿ.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-title">Google ಜಾಹೀರಾತು ತಂತ್ರಜ್ಞಾನ</div>
+        <p style="font-size:0.88rem;color:var(--muted);">Google Ads ಟ್ಯಾಗ್, GTM ಮತ್ತು ಡಿಜಿಟಲ್ ಮಾರ್ಕೆಟಿಂಗ್ ಅನಲಿಟಿಕ್ಸ್‌ನಲ್ಲಿ ತಜ್ಞತೆ.</p>
+        <div class="skill-tags">
+          <span class="tag">Google Ads</span>
+          <span class="tag">GTM</span>
+          <span class="tag">Analytics</span>
+          <span class="tag">dataLayer</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <div class="skill-title">ವೆಬ್ ಅಭಿವೃದ್ಧಿ</div>
+        <p style="font-size:0.88rem;color:var(--muted);">PHP, MySQL ಮತ್ತು JavaScript ಬಳಸಿ ಪೂರ್ಣ-ಸ್ಟ್ಯಾಕ್ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ಮಾಣ.</p>
+        <div class="skill-tags">
+          <span class="tag">PHP</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">☁️</div>
+        <div class="skill-title">ಕ್ಲೌಡ್ & ಸರ್ವರ್</div>
+        <p style="font-size:0.88rem;color:var(--muted);">Oracle Cloud, XAMPP, Cloudflare Tunnel ಮತ್ತು ರಿಮೋಟ್ ಸರ್ವರ್ ಸೆಟಪ್.</p>
+        <div class="skill-tags">
+          <span class="tag">Oracle Cloud</span>
+          <span class="tag">XAMPP</span>
+          <span class="tag">Cloudflare</span>
+          <span class="tag">Linux</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <div class="skill-title">ಮೊಬೈಲ್ ಅಭಿವೃದ್ಧಿ</div>
+        <p style="font-size:0.88rem;color:var(--muted);">Cordova/VoltBuilder ಬಳಸಿ Android ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ಮಾಣ ಅನುಭವ.</p>
+        <div class="skill-tags">
+          <span class="tag">Cordova</span>
+          <span class="tag">Android</span>
+          <span class="tag">VoltBuilder</span>
+          <span class="tag">WebView</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🏢</div>
+        <div class="skill-title">ERP ವ್ಯವಸ್ಥೆ</div>
+        <p style="font-size:0.88rem;color:var(--muted);">ಉದ್ಯಮ ಸಂಪನ್ಮೂಲ ಯೋಜನೆ ಅನುಷ್ಠಾನ ಮತ್ತು ನಿರ್ವಹಣೆ.</p>
+        <div class="skill-tags">
+          <span class="tag">ERP</span>
+          <span class="tag">ಡೇಟಾ ನಿರ್ವಹಣೆ</span>
+          <span class="tag">ವ್ಯಾಪಾರ ಪ್ರಕ್ರಿಯೆ</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-title">UI/UX ವಿನ್ಯಾಸ</div>
+        <p style="font-size:0.88rem;color:var(--muted);">Three.js, ಗ್ಲಾಸ್‌ಮಾರ್ಫಿಸಂ ಮತ್ತು ಆಧುನಿಕ ವೆಬ್ ವಿನ್ಯಾಸ ತಂತ್ರಗಳು.</p>
+        <div class="skill-tags">
+          <span class="tag">Three.js</span>
+          <span class="tag">CSS</span>
+          <span class="tag">SVG</span>
+          <span class="tag">Animations</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-eyebrow">ಯೋಜನೆಗಳು</div>
+    <h2 class="section-title">ನನ್ನ ಪ್ರಮುಖ ಕಾರ್ಯಗಳು</h2>
+    <p class="section-sub">ವಾಸ್ತವ ಸಮಸ್ಯೆಗಳಿಗೆ ನಿರ್ಮಿಸಿದ ಪರಿಹಾರಗಳು.</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb t1">🏠</div>
+        <div class="project-body">
+          <div class="project-label">ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್</div>
+          <div class="project-name">ಬಾಡಿಗೆ ನಿರ್ವಹಣೆ ವ್ಯವಸ್ಥೆ</div>
+          <p class="project-desc">Android ಅಪ್ಲಿಕೇಶನ್ — ಬಾಡಿಗೆದಾರ ನಿರ್ವಹಣೆ, ಪಾವತಿ ಟ್ರ್ಯಾಕಿಂಗ್ ಮತ್ತು ರಸೀದಿ ಉತ್ಪಾದನೆ ಸೌಲಭ್ಯ.</p>
+          <a href="#" class="project-link">ವಿವರ ನೋಡಿ →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t2">📄</div>
+        <div class="project-body">
+          <div class="project-label">ಸರ್ಕಾರಿ ಸಾಧನ</div>
+          <div class="project-name">ಕರ್ನಾಟಕ e-Stamp ಒಪ್ಪಂದ ಜನರೇಟರ್</div>
+          <p class="project-desc">ಕರ್ನಾಟಕ ಸರ್ಕಾರದ e-Stamp ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಬಾಡಿಗೆ ಒಪ್ಪಂದ HTML ಜನರೇಟರ್.</p>
+          <a href="#" class="project-link">ವಿವರ ನೋಡಿ →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t3">🌐</div>
+        <div class="project-body">
+          <div class="project-label">ಪೋರ್ಟ್‌ಫೋಲಿಯೋ</div>
+          <div class="project-name">ವ್ಯಕ್ತಿಗತ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ ವೆಬ್‌ಸೈಟ್</div>
+          <p class="project-desc">Three.js ಬಳಸಿ ಡಾರ್ಕ್ ಕಾಸ್ಮಿಕ್ ಥೀಮ್‌ನಲ್ಲಿ ನಿರ್ಮಿಸಿದ ಅಂತರ್ಕ್ರಿಯಾತ್ಮಕ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ.</p>
+          <a href="#" class="project-link">ವಿವರ ನೋಡಿ →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-eyebrow">ಅನುಭವ</div>
+    <h2 class="section-title">ವೃತ್ತಿ ಇತಿಹಾಸ</h2>
+    <p class="section-sub">ನನ್ನ ವೃತ್ತಿಜೀವನದ ಪ್ರಮುಖ ಹಂತಗಳು.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">ಪ್ರಸ್ತುತ</div>
+        <div class="tl-role">ಸೀನಿಯರ್ ವೆಬ್-ಟೆಕ್ ಪ್ರೊಸೆಸ್ ಅಸೋಸಿಯೇಟ್</div>
+        <div class="tl-company">Google Operation Center · ಬೆಂಗಳೂರು</div>
+        <p class="tl-desc">Google Ads ಟ್ಯಾಗ್ ಇಂಪ್ಲಿಮೆಂಟೇಶನ್, Google Tag Manager ನಿರ್ವಹಣೆ, ಮತ್ತು ಡಿಜಿಟಲ್ ಮಾರ್ಕೆಟಿಂಗ್ ತಂತ್ರಜ್ಞಾನ ಬೆಂಬಲ.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">ಹಿಂದಿನ ಅನುಭವ</div>
+        <div class="tl-role">ಸ್ವತಂತ್ರ ವೆಬ್ ಡೆವಲಪರ್</div>
+        <div class="tl-company">ಫ್ರೀಲಾನ್ಸ್</div>
+        <p class="tl-desc">PHP/MySQL ಆಧಾರಿತ ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ನಿರ್ಮಾಣ, Android ಅಪ್ಲಿಕೇಶನ್ ಅಭಿವೃದ್ಧಿ ಮತ್ತು ERP ಅನುಷ್ಠಾನ.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">ಉದ್ಯಮ</div>
+        <div class="tl-role">ಉದ್ಯಮ ಪರಿಶೋಧಕ</div>
+        <div class="tl-company">ಮೆಟಿಕೂರ್ಕೆ, ಕರ್ನಾಟಕ</div>
+        <p class="tl-desc">KIADB ಕೈಗಾರಿಕಾ ವಲಯದ ಸಮೀಪ ಕೈಗಾರಿಕಾ ಸರಕು ಮತ್ತು ಹಾರ್ಡ್‌ವೇರ್ ಅಂಗಡಿ ಸ್ಥಾಪನೆಯ ಅವಕಾಶ ಪರಿಶೀಲನೆ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow">ಸಂಪರ್ಕ</div>
+    <h2 class="section-title">ಮಾತನಾಡೋಣ</h2>
+    <p class="section-sub">ಯಾವುದೇ ಪ್ರಶ್ನೆ ಅಥವಾ ಸಹಯೋಗಕ್ಕಾಗಿ ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಿ.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">ವಿಳಾಸ</div>
+            <div class="contact-val">ಬೆಂಗಳೂರು, ಕರ್ನಾಟಕ, ಭಾರತ</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div>
+            <div class="contact-label">ಸಂಸ್ಥೆ</div>
+            <div class="contact-val">Google Operation Center</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-label">ವೆಬ್‌ಸೈಟ್</div>
+            <div class="contact-val">github.io/abhi-portfolio</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <input type="text" placeholder="ನಿಮ್ಮ ಹೆಸರು" />
+        <input type="email" placeholder="ಇಮೇಲ್ ವಿಳಾಸ" />
+        <textarea placeholder="ನಿಮ್ಮ ಸಂದೇಶ..."></textarea>
+        <button type="button">ಸಂದೇಶ ಕಳುಹಿಸಿ →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© ೨೦೨೫ <span>ಅಭಿ</span> · ಬೆಂಗಳೂರು, ಕರ್ನಾಟಕ · ಎಲ್ಲಾ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ</p>
+</footer>
+
+</body>
+</html>
